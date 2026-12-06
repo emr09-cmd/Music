@@ -126,9 +126,11 @@ def stream_audio(video_id):
             info = ydl.extract_info(f"https://youtube.com/watch?v={video_id}", download=False)
             audio_url = info['url']
             ext = info.get('ext', 'mp4')
+            req_headers = info.get('http_headers', {}).copy()
 
         range_header = request.headers.get('Range')
-        req_headers = {'Range': range_header} if range_header else {}
+        if range_header:
+            req_headers['Range'] = range_header
 
         r = requests.get(audio_url, headers=req_headers, stream=True)
         status = r.status_code  # 200 or 206 partial

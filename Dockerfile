@@ -2,6 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# yt-dlp needs a JavaScript runtime for YouTube extraction.
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 # Install system dependencies (IMPORTANT for yt-dlp + bcrypt)
 RUN apt-get update && apt-get install -y \
     ffmpeg \
